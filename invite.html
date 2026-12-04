@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 청첩장</title>
+<meta property="og:title" content="저희 결혼합니다">
+<meta property="og:description" content="모바일 청첩장">
+<!-- QR·카톡에는 이 페이지 주소를 넣으세요. 여기서 어른용(classic.html) / 덕질 버전(fan.html)을 고릅니다 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Noto+Serif+KR:wght@300;500&family=Noto+Sans+KR:wght@400;500&display=swap">
+<style>
+  :root { --ink:#231d1b; --sub:#6b605a; --line:#e4dbcf; --accent:#9e2a3a; --gold:#b39563; --paper:#fbf8f3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e6e0d6; color: var(--ink); font: 400 16px/1.7 'Noto Sans KR', sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 480px; min-height: 100svh; margin: 0 auto; padding: 18px; background: var(--paper); display: flex; }
+  .frame { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: center; padding: 52px 22px 40px; text-align: center;
+    border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -7px; }
+  .frame::before, .frame::after { content: ''; position: absolute; left: 50%; width: 9px; height: 9px; background: var(--paper); border: 1px solid var(--gold); transform: translate(-50%, -50%) rotate(45deg); }
+  .frame::before { top: 0; } .frame::after { top: 100%; }
+  .cap { margin: 0; font: 500 12px 'Noto Sans KR', sans-serif; letter-spacing: .35em; color: var(--gold); }
+  h1 { margin: 26px 0 0; font: 500 32px/1.45 'Noto Serif KR', serif; display: flex; flex-direction: column; }
+  h1 small { font-size: 14px; font-weight: 300; color: var(--sub); }
+  .num { margin: 24px 0 0; font: 300 22px 'Noto Serif KR', serif; letter-spacing: .1em; display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .num i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .at { margin: 4px 0 0; color: var(--sub); }
+  .ask { margin: 40px 0 16px; display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--sub); }
+  .ask::before, .ask::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  nav { display: grid; gap: 12px; text-align: left; }
+  .go { position: relative; display: flex; align-items: center; gap: 12px; padding: 24px 22px; text-decoration: none; overflow: hidden; transition: transform .15s; }
+  .go:active { transform: scale(.98); }
+  .go div { flex: 1; }
+  .go b { display: block; font: 500 22px 'Noto Serif KR', serif; }
+  .go small { display: block; margin-top: 4px; font-size: 15px; }
+  .go .arr { font-size: 22px; }
+  /* 어른용 미리보기: 크림 카드 + 금색 안쪽 선 */
+  .classic { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 30px -18px rgba(60,40,30,.35); }
+  .classic::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(179,149,99,.45); pointer-events: none; }
+  .classic small { color: var(--sub); }
+  .classic .arr { color: var(--gold); }
+  /* 덕질 버전 미리보기: 검은 무대 + 펄레드 조명 */
+  .fan { background: radial-gradient(120% 140% at 100% 0%, rgba(232,51,74,.35), transparent 55%), #0e0c0c; color: #f5f1ea; }
+  .fan em { display: block; font: italic 400 16px 'Cormorant Garamond', serif; color: #e2697c; letter-spacing: .04em; margin-bottom: 2px; }
+  .fan small { color: rgba(245,241,234,.6); }
+  .fan .dot { position: absolute; right: 22px; top: 18px; width: 6px; height: 6px; border-radius: 50%; background: #ff4f6e; box-shadow: 0 0 10px 2px #ff4f6e; animation: glow 1.6s ease-in-out infinite; }
+  @keyframes glow { 50% { opacity: .35; } }
+  .frame > * { animation: up .9s cubic-bezier(.2,.7,.3,1) both; }
+  .frame > :nth-child(2) { animation-delay: .1s; } .frame > :nth-child(3) { animation-delay: .2s; } .frame > :nth-child(4) { animation-delay: .25s; }
+  .frame > :nth-child(5) { animation-delay: .35s; } .frame > :nth-child(6) { animation-delay: .45s; }
+  @keyframes up { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<main><div class="frame">
+  <p class="cap">WEDDING INVITATION</p>
+  <h1 id="names"></h1>
+  <p class="num" id="num"></p>
+  <p class="at" id="at"></p>
+  <p class="ask">보실 청첩장을 골라주세요</p>
+  <nav>
+    <a class="go classic" href="classic.html"><div><b>청첩장 보기</b><small>큰 글씨로 간단하게</small></div><span class="arr">→</span></a>
+    <a class="go fan" href="fan.html"><i class="dot"></i><div><em>The Wedding Live</em><b>신부 덕질 버전</b><small>콘서트 입장 · 랜덤 포토카드</small></div><span class="arr">→</span></a>
+  </nav>
+</div></main>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script>
+  const [d, Y, M, D] = weddingDay(), p2 = n => String(n).padStart(2, '0');
+  $('names').innerHTML = `<span>${CONFIG.groom}</span><small>그리고</small><span>${CONFIG.bride}</span>`;
+  $('num').innerHTML = `${Y}<i></i>${p2(M + 1)}<i></i>${p2(D)}`;
+  $('at').textContent = `${'일월화수목금토'[d.getDay()]}요일 · ${CONFIG.venue}`;
+</script>
+</body>
+</html>

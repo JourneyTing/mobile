@@ -1,0 +1,65 @@
+:root { --ink:#13233f; --sub:#6b7486; --line:#dcd8cc; --accent:#d7263d; --panel:#efece3; --r:8px; --btn:#d7263d; --btn-ink:#fff; --navy:#0f2747; --grass:#2f8f46; color-scheme: light; }
+body { background: #e7e3d8; color: var(--ink); font-family: 'Noto Sans KR', sans-serif; }
+#app { max-width: 480px; margin: 0 auto; background: #f8f6f0; overflow: hidden; }
+
+/* 구장 + 전광판 */
+.park { background: linear-gradient(#071226, #0f2747 45%, #1d4f2e 46%, var(--grass)); padding: 22px 14px 0; color: #fff; text-align: center; }
+.board { background: #0a0f0c; border: 4px solid #2c3a30; border-radius: 6px; padding: 12px 10px 10px; box-shadow: 0 0 0 3px #0a0f0c, 0 10px 30px rgba(0,0,0,.5); font-family: 'VT323', monospace; }
+.series { margin: 0 0 8px; font-size: 22px; color: #ffd34d; letter-spacing: 2px; text-shadow: 0 0 8px rgba(255,211,77,.6); }
+.score { width: 100%; border-collapse: collapse; font-size: 20px; }
+.score th { text-align: left; font: 700 12px 'Noto Sans KR', sans-serif; color: #fff; padding: 4px 2px; white-space: nowrap; max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
+.score td { text-align: center; color: #ffb02e; padding: 2px 0; width: 7.5%; text-shadow: 0 0 6px rgba(255,176,46,.7); animation: led .2s both; }
+.score td.h { color: #8fa595; font-size: 16px; text-shadow: none; animation: none; }
+.score td.r { color: #ff4f5e; border-left: 1px solid #2c3a30; text-shadow: 0 0 6px rgba(255,79,94,.8); }
+.score tr + tr { border-top: 1px solid #1e2a22; }
+@keyframes led { from { opacity: 0; } }
+.ticker { overflow: hidden; margin-top: 8px; border-top: 1px solid #1e2a22; padding-top: 6px; }
+.ticker p { margin: 0; white-space: nowrap; display: inline-block; padding-left: 100%; font: 700 13px 'Noto Sans KR', sans-serif; color: #7dff8a; text-shadow: 0 0 6px rgba(125,255,138,.6); animation: tick 14s linear infinite; }
+@keyframes tick { to { transform: translateX(-100%); } }
+.bso { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 8px 0 0; font-size: 16px; color: #8fa595; }
+.bso span { margin-left: 8px; }
+.bso i { width: 9px; height: 9px; border-radius: 50%; background: #1e2a22; }
+.bso i.g { background: #3fdc5a; box-shadow: 0 0 6px #3fdc5a; } .bso i.y { background: #ffd34d; box-shadow: 0 0 6px #ffd34d; } .bso i.r { background: #ff4f5e; box-shadow: 0 0 6px #ff4f5e; }
+.field { position: relative; padding: 34px 0 40px; background: radial-gradient(ellipse 60% 55% at 50% 105%, #c98b52 58%, transparent 59%), repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 30px, transparent 30px 60px); margin: 0 -14px; }
+.field h1 { font: 64px/1 'Bebas Neue', sans-serif; letter-spacing: 3px; margin: 0; text-shadow: 0 4px 0 var(--accent); }
+.field .when { font: 26px 'Bebas Neue', 'Noto Sans KR', sans-serif; letter-spacing: 1px; margin: 12px 0 2px; }
+.field .at { font-size: 14px; margin: 0; opacity: .9; }
+.ball { position: absolute; left: 8%; bottom: 10%; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: inset -3px -2px 0 rgba(0,0,0,.12); animation: hit 1.6s .6s cubic-bezier(.2,.6,.4,1) both; }
+.ball::before { content: ''; position: absolute; inset: 2px 4px; border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); border-radius: 50%; }
+@keyframes hit { 0% { transform: translate(0, 0) scale(1.4); } 100% { transform: translate(min(78vw, 360px), -190px) scale(.3); opacity: 0; } }
+.hr { position: absolute; right: 14px; top: 8px; margin: 0; font: 30px 'Bebas Neue', sans-serif; color: #ffd34d; letter-spacing: 2px; transform: rotate(-8deg); animation: hr .5s 2s both; }
+@keyframes hr { from { transform: scale(3) rotate(-8deg); opacity: 0; } }
+
+/* 섹션 */
+section { padding: 46px 20px; text-align: center; border-top: 1px solid var(--line); }
+section.dirt { background: #f1e7d8; }
+.en { display: inline-block; font: 15px/1 'Bebas Neue', sans-serif; letter-spacing: 3px; color: #fff; background: var(--navy); padding: 5px 10px 3px; margin: 0; transform: skew(-10deg); }
+h2 { font-size: 24px; font-weight: 900; margin: 12px 0 22px; }
+.msg { white-space: pre-line; line-height: 2; font-size: 15px; margin: 0; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: #fff; border: 3px solid var(--navy); border-radius: 10px; padding: 12px; text-align: left; position: relative; box-shadow: 4px 4px 0 var(--accent); }
+.card .no { position: absolute; right: 10px; top: 4px; margin: 0; font: 34px 'Bebas Neue', sans-serif; color: var(--accent); }
+.card .pos { margin: 0; font: 12px 'Bebas Neue', 'Noto Sans KR', sans-serif; color: var(--sub); letter-spacing: 1px; }
+.card .nm { margin: 2px 0 10px; font-size: 18px; font-weight: 900; }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; margin: 0; font-size: 11px; }
+.card dt { color: var(--sub); } .card dd { margin: 0; font-weight: 700; }
+.staff { list-style: none; padding: 0; margin: 18px 0 0; text-align: left; font-size: 14px; }
+.staff li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.staff span { display: inline-block; width: 52px; font-weight: 900; color: var(--accent); }
+.staff small { color: var(--sub); }
+.ticket { display: flex; text-align: left; background: #fff; border-radius: 10px; overflow: hidden; border: 2px solid var(--navy); }
+.tm { flex: 1; padding: 14px; min-width: 0; border-right: 2px dashed var(--navy); }
+.k { margin: 0; font: 11px 'Bebas Neue', 'Noto Sans KR', sans-serif; letter-spacing: 1.5px; color: var(--accent); }
+.big { margin: 4px 0 2px; font: 40px/1 'Bebas Neue', sans-serif; }
+.big small { font-size: 18px; color: var(--sub); }
+.pl { margin: 0 0 10px; font-weight: 700; }
+.seat { margin: 0; font-size: 12px; display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.seat span { font: 11px 'Bebas Neue', sans-serif; letter-spacing: 1px; color: var(--sub); }
+.ts { width: 84px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: var(--navy); color: #fff; }
+.ts b { font: 22px 'Bebas Neue', sans-serif; }
+.barcode { width: 54px; height: 44px; background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 8px); }
+.date { font-weight: 700; margin: 20px 0 0; }
+.gb li { background: #fff; }
+footer { text-align: center; padding: 46px 20px 56px; background: var(--navy); color: #fff; }
+footer p { margin: 0 0 18px; font-size: 14px; }
+.set { font: 46px/1 'Bebas Neue', sans-serif !important; letter-spacing: 4px; margin-bottom: 8px !important; }

@@ -55,6 +55,7 @@ h2 { font-size: 14px; color: var(--pink); letter-spacing: .15em; margin: 0 0 16p
 .cal .sun { color: var(--pink); } .cal .sat { color: #4a6fd0; }
 .cal .on { background: var(--pink); color: #fff; box-shadow: 0 -2px var(--ink), 0 2px var(--ink), -2px 0 var(--ink), 2px 0 var(--ink); }
 .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.venue { margin: 0; }
 .addr { font-size: 13px; color: var(--sub); margin: 6px 0 0; }
 details { text-align: left; margin-top: 12px; }
 summary { cursor: pointer; padding: 10px; background: var(--paper); list-style: none; }

@@ -1,0 +1,41 @@
+:root { --ink:#2b2b2b; --sub:#7d7d7d; --line:#cfcfcf; --accent:#d23c3c; --panel:#f1f1ee; --r:2px; --btn:#2b2b2b; --btn-ink:#fff; color-scheme: light; }
+body { background: #e4e2dd; color: var(--ink); font-family: 'Nanum Gothic Coding', monospace; }
+#app { max-width: 400px; margin: 0 auto; padding: 18px 16px 48px; }
+
+/* 프린터와 출력 */
+.printer { position: relative; z-index: 2; height: 58px; background: linear-gradient(#4a4a4f, #2e2e33); border-radius: 14px 14px 6px 6px; margin: 0 -8px; box-shadow: 0 8px 16px rgba(0,0,0,.25); display: flex; align-items: flex-start; justify-content: center; padding-top: 12px; }
+.printer span { font-size: 10px; letter-spacing: 3px; color: #9a9aa3; }
+.printer i { position: absolute; left: 14px; right: 14px; bottom: 8px; height: 5px; background: #111; border-radius: 3px; }
+.feed { overflow: hidden; margin-top: -10px; padding: 0 2px 14px; }
+.rc { position: relative; background: #fffefb; padding: 26px 20px 24px; font-size: 13px; line-height: 1.7; box-shadow: 0 6px 12px rgba(0,0,0,.08); }
+.rc.first { animation: print 3s steps(30) both; }
+@keyframes print { from { transform: translateY(-100%); } }
+.rc::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px; background: conic-gradient(from -45deg at bottom, #fffefb 90deg, transparent 0) 0 0/12px 100%; }
+.rc.second { margin-top: 18px; animation: show .6s 3.1s both; }
+.rc.second::before { content: ''; position: absolute; left: 0; right: 0; top: -7px; height: 7px; background: conic-gradient(from 135deg at top, #fffefb 90deg, transparent 0) 0 0/12px 100%; }
+@keyframes show { from { opacity: 0; transform: translateY(10px); } }
+.rc p { margin: 0; }
+.c { text-align: center; }
+.sm { font-size: 11px; color: var(--sub); }
+.shop { font-size: 24px; font-weight: 700; text-align: center; letter-spacing: 3px; margin-bottom: 6px !important; }
+.shop.sm { font-size: 16px; color: var(--ink); }
+.rc .c:not(.who):not(.parents) { color: var(--sub); }
+hr { border: 0; border-top: 1px dashed #9a9a9a; margin: 12px 0; }
+.kv { display: flex; justify-content: space-between; gap: 10px; }
+.total { font-size: 18px; font-weight: 700; margin: 4px 0 !important; }
+.items p { display: grid; grid-template-columns: 1fr 44px 50px; }
+.items p span:not(:first-child) { text-align: right; }
+.items .h { color: var(--sub); border-bottom: 1px dashed #9a9a9a; padding-bottom: 4px; margin-bottom: 4px; }
+.who { font-weight: 700; font-size: 15px; }
+.msg { white-space: pre-line; text-align: center; margin: 10px 0 !important; line-height: 1.9; }
+.parents { font-size: 12px; line-height: 1.9; }
+.barcode { display: block; height: 52px; margin: 6px 10px 8px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3px, var(--ink) 3px 4px, transparent 4px 7px, var(--ink) 7px 10px, transparent 10px 11px, var(--ink) 11px 12px, transparent 12px 15px); }
+.seal { position: absolute; left: 44%; top: 262px; width: 86px; height: 86px; border: 3px solid var(--accent); border-radius: 50%; color: var(--accent); display: grid; place-content: center; text-align: center; font: 700 18px/1.2 "Nanum Gothic Coding", monospace; transform: rotate(-14deg); opacity: .85; animation: seal .35s 3.2s both; mix-blend-mode: multiply; }
+@keyframes seal { from { transform: scale(2.4) rotate(-30deg); opacity: 0; } }
+
+/* 상세 안내 */
+.sec { padding: 18px 0 6px; border-top: 1px dashed #9a9a9a; margin-top: 14px; }
+.sec:first-of-type { border-top: 0; margin-top: 0; }
+.sec h2 { font-size: 14px; text-align: center; margin: 0 0 14px; letter-spacing: 1px; }
+.thanks { margin-top: 24px !important; }
+.btn, .form input, .form textarea { font-family: 'Nanum Gothic Coding', monospace; }

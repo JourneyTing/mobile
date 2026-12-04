@@ -1,0 +1,54 @@
+:root { --ink:#1d3a2c; --sub:#6c7f73; --line:#d6e2d6; --accent:#2f7a4c; --panel:#eef5ec; --r:10px; --btn:#2f7a4c; --btn-ink:#fff; --flag:#e0463c; color-scheme: light; }
+body { background: #e6efe3; color: var(--ink); font-family: 'Noto Sans KR', sans-serif; }
+#app { max-width: 480px; margin: 0 auto; background: #fbfcf8; overflow: hidden; }
+
+/* 첫 화면: 산 + 깃발 */
+.hero { position: relative; min-height: 92vh; min-height: 92svh; background: linear-gradient(#bfe0fa, #e9f5ff 55%); overflow: hidden; }
+.mt { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; }
+.arc { stroke-dashoffset: 400; animation: draw 1.8s .5s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.flag { transform-origin: 200px 132px; animation: plant .5s 2.2s both; }
+.flag path { transform-origin: 201px 99px; animation: wave 1.4s 2.7s ease-in-out infinite alternate; }
+@keyframes plant { from { transform: translateY(-30px); opacity: 0; } }
+@keyframes wave { to { transform: scaleX(.75) skewY(4deg); } }
+.txt { position: relative; text-align: center; padding: 56px 20px 0; }
+.hio { display: inline-block; font: 700 13px 'Oswald', sans-serif; letter-spacing: 4px; color: #fff; background: var(--flag); padding: 5px 12px; border-radius: 99px; margin: 0; animation: rise .8s 2.6s both; }
+.hero h1 { font: 700 46px/1.2 'Gowun Batang', serif; margin: 16px 0 0; animation: rise .8s .2s both; }
+.nm { font: 700 19px 'Gowun Batang', serif; margin: 16px 0 0; animation: rise .8s .4s both; }
+.nm span { font: 500 15px 'Oswald', sans-serif; color: var(--flag); margin: 0 4px; }
+.dt { font-size: 14px; line-height: 1.8; color: #44604f; margin: 12px 0 0; animation: rise .8s .6s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* 섹션 */
+section { padding: 50px 22px; text-align: center; border-top: 1px solid var(--line); }
+section.green { background: linear-gradient(#f3f8ef, #e3efdc); }
+.en { font: 500 12px 'Oswald', sans-serif; letter-spacing: 4px; color: var(--flag); margin: 0; }
+h2 { font: 700 25px 'Gowun Batang', serif; margin: 8px 0 24px; }
+.msg { white-space: pre-line; line-height: 2.05; font: 16px 'Gowun Batang', serif; margin: 0; }
+.parents { margin: 26px 0 0; font-size: 14px; line-height: 2; color: var(--sub); }
+.parents b { color: var(--ink); }
+
+/* 등산로 = 연애 코스 */
+.trail { list-style: none; padding: 0 0 0 22px; margin: 0 0 16px; text-align: left; position: relative; }
+.trail::before { content: ''; position: absolute; left: 7px; top: 12px; bottom: 12px; border-left: 3px dashed #9cc49a; }
+.trail li { position: relative; padding: 10px 0 18px 18px; }
+.trail li::before { content: ''; position: absolute; left: -21px; top: 14px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+.trail li.top::before { content: '⛳'; width: 30px; height: 30px; left: -30px; top: 4px; border: 0; background: none; font-size: 24px; }
+.trail .alt { float: right; font: 500 11px 'Oswald', 'Noto Sans KR', sans-serif; color: var(--sub); background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; }
+.trail .hole { margin: 0; font: 700 11px 'Oswald', sans-serif; letter-spacing: 2px; color: var(--accent); }
+.trail .what { margin: 2px 0 0; font: 700 17px 'Gowun Batang', serif; }
+.trail .when { margin: 2px 0 0; font-size: 12px; color: var(--sub); }
+.trail li.top .hole { color: var(--flag); }
+.trail li.top .what { font-size: 22px; }
+.trail li.top .alt { background: var(--flag); color: #fff; border-color: var(--flag); }
+
+/* 스코어카드 모양 일시 */
+.score { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: #fff; }
+.score div { padding: 12px 8px; border: 1px solid var(--line); }
+.score small { display: block; font: 500 10px 'Oswald', sans-serif; letter-spacing: 2px; color: var(--sub); }
+.score b { font-size: 16px; }
+.score div:last-child b { color: var(--flag); font-family: 'Oswald', sans-serif; font-size: 20px; }
+.gb li { background: #fff; }
+footer { text-align: center; padding: 44px 20px 56px; background: var(--ink); color: #e6efe3; font-size: 14px; }
+footer p { margin: 0 0 18px; }
+.fl { font-size: 36px; margin: 0 0 6px !important; }

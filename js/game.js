@@ -14,16 +14,11 @@ function spr(c, rows, x, y, s = 1) {
   x = Math.round(x); y = Math.round(y);
   rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const p = row[i]; if (p !== '.') { c.fillStyle = PAL[p]; c.fillRect(x + i * s, y + j * s, s, s); } } });
 }
-function whenText() {
-  const d = new Date(CONFIG.date), h = d.getHours(), mi = d.getMinutes();
-  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일 ${h < 12 ? '오전' : h < 17 ? '낮' : '저녁'} ${h % 12 || 12}시${mi ? ` ${mi}분` : ''}`;
-}
 const groomRows = legs => BODY.concat(LEGS[legs]);
 
 // ---------- 게임 ----------
 const W = 180, H = 320, GROUND = 250;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 function resize() {
@@ -45,6 +40,15 @@ const THEMES = {
             ground: ['#7bd35b', '#4aa04a', '#9a6a44', '#7a5032'] },
   night:  { sky: ['#0b0b24','#111236','#171a48','#1e2459','#262f6b','#2f3b7c','#3a488c'], stars: true, cloud: '#4a5a98', land: 'sea',
             ground: ['#f2d59a', '#d9b673', '#e8c98a', '#cfa968'] },
+  // 취미 대모험 스테이지
+  stadium:  { sky: ['#0a0f2c','#0e1638','#121d45','#172552','#1c2d5e','#22366b','#2a4078'], stars: true, cloud: '#26335f', land: 'stadium',
+              ground: ['#4caf50', '#3a8a3e', '#c98b52', '#b07842'] },
+  golf:     { sky: ['#5ab0f0','#6dbaf2','#82c5f4','#98d0f6','#aedbf8','#c4e6fa','#dcf1fc'], stars: false, cloud: '#ffffff', land: 'golf',
+              ground: ['#8fdc6a', '#5fb04a', '#6aa84f', '#5c9a44'] },
+  mountain: { sky: ['#6fa3dc','#7eaddf','#8eb8e3','#9ec3e7','#afceeb','#c0d9ef','#d2e4f3'], stars: false, cloud: '#ffffff', land: 'mountain',
+              ground: ['#a3a383', '#7f7f62', '#8a6a4a', '#6f553a'] },
+  concert:  { sky: ['#0d0618','#14082a','#1c0b3a','#250e4a','#2e115a','#381469','#421878'], stars: false, cloud: '#2a1450', land: 'concert',
+              ground: ['#4a4a5e', '#2a2a36', '#1e1e28', '#2c2c3a'] },
 };
 // 하늘은 테마마다 한 번만 그려둠 (밴드 + 디더링)
 for (const th of Object.values(THEMES)) {
@@ -106,6 +110,72 @@ function drawBg(th, sx, oy) {
     }
     ctx.fillStyle = '#4a5ba8'; ctx.fillRect(0, sea, W, 1);
   }
+  if (th.land === 'stadium') { // 조명탑 + 관중석 + 외야 펜스
+    for (let x = -mod(sx * .3, 120); x < W + 60; x += 120) {
+      ctx.fillStyle = 'rgba(255,251,224,.1)'; ctx.beginPath(); ctx.moveTo(x + 20, base - 117); ctx.lineTo(x + 40, base - 117); ctx.lineTo(x + 75, base - 62); ctx.lineTo(x - 15, base - 62); ctx.fill();
+      ctx.fillStyle = '#3a3f5c'; ctx.fillRect(x + 29, base - 118, 2, 56);
+      ctx.fillStyle = '#fffbe0'; ctx.fillRect(x + 20, base - 126, 20, 9);
+    }
+    const fans = ['#e43b44', '#ffffff', '#ffd34d', '#7ec8e3', '#ff6b9a'];
+    for (let r = 0; r < 6; r++) {
+      const y = base - 58 + r * 8;
+      ctx.fillStyle = r % 2 ? '#2b3158' : '#262b50'; ctx.fillRect(0, y - 2, W, 8);
+      for (let x = -mod(sx * .3 + r * 3, 6); x < W; x += 6) {
+        const k = Math.floor(x + sx * .3) * 7 + r * 13;
+        const jump = ((t >> 4) + r + (k & 3)) % 4 === 0 ? 1 : 0; // 관중이 번갈아 들썩
+        ctx.fillStyle = fans[mod(k, 5)]; ctx.fillRect(x, y - jump, 2, 2);
+      }
+    }
+    ctx.fillStyle = '#1f6b3a'; ctx.fillRect(0, base - 10, W, 10);
+    ctx.fillStyle = '#ffd34d'; ctx.fillRect(0, base - 10, W, 1);
+  }
+  if (th.land === 'golf') { // 페어웨이 언덕 + 깃발 + 벙커
+    for (const [col, sp, amp, lift] of [['#bfe7a8', .15, 10, 46], ['#9ed887', .35, 7, 24]]) {
+      ctx.fillStyle = col;
+      for (let x = 0; x < W; x++) { const u = x + sx * sp; ctx.fillRect(x, Math.round(base - lift - amp * Math.sin(u / 29) - 4 * Math.sin(u / 11)), 1, H); }
+    }
+    if (th.flags !== false) for (let i = 0; i < 2; i++) { // 장식 깃발 (골프 게임에선 진짜 홀컵과 헷갈려서 뺌)
+      const x = mod(i * 110 + 60 - sx * .35, W + 60) - 30, y = base - 26;
+      ctx.fillStyle = '#7ccc5c'; ctx.fillRect(x - 10, y + 4, 24, 3);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y - 16, 1, 20);
+      ctx.fillStyle = '#e43b44'; ctx.fillRect(x + 1, y - 16, 7, 5);
+    }
+    ctx.fillStyle = '#f2dfa8';
+    for (let i = 0; i < 2; i++) { const x = mod(i * 95 + 20 - sx * .4, W + 40) - 20; ctx.fillRect(x, base - 9, 18, 3); ctx.fillRect(x + 3, base - 11, 12, 2); }
+  }
+  if (th.land === 'mountain') { // 눈 덮인 봉우리 세 겹 + 소나무
+    for (const [col, sp, h, step, snow] of [['#b4c8e6', .1, 110, 96, true], ['#7d9cc4', .2, 78, 70, true], ['#4f7f57', .4, 40, 52, false]]) {
+      for (let x = 0; x < W; x++) {
+        const u = x + sx * sp, i = Math.floor(u / step), f = u / step - i;
+        const hh = h * (1 - Math.abs(f * 2 - 1)) * (.65 + .35 * Math.abs(Math.sin(i * 1.7))), y = Math.round(base - 14 - hh);
+        ctx.fillStyle = col; ctx.fillRect(x, y, 1, H);
+        if (snow && hh > h * .62) { ctx.fillStyle = '#f4f8ff'; ctx.fillRect(x, y, 1, Math.round(hh - h * .62)); }
+      }
+    }
+    for (let i = 0; i < 6; i++) {
+      const x = mod(i * 37 - sx * .5, W + 20) - 10, y = base - 6;
+      ctx.fillStyle = '#5a3d26'; ctx.fillRect(x + 4, y - 3, 2, 4);
+      ctx.fillStyle = '#2f6b3c'; for (let k = 0; k < 4; k++) ctx.fillRect(x + k, y - 4 - k * 3, 10 - k * 2, 3);
+    }
+  }
+  if (th.land === 'concert') { // 대형 화면 + 조명 + 응원봉 든 관객
+    for (let x = -mod(sx * .25, 200); x < W + 200; x += 200) {
+      ctx.fillStyle = '#1a1426'; ctx.fillRect(x + 30, base - 122, 140, 72);
+      ctx.fillStyle = '#2b2140'; ctx.fillRect(x + 36, base - 116, 128, 60);
+      spr(ctx, HEART, x + 89, base - 100 + ((t >> 4) % 2), 3);
+    }
+    const beam = ['rgba(255,107,154,.18)', 'rgba(126,200,227,.18)', 'rgba(255,211,77,.15)', 'rgba(232,51,74,.2)'];
+    for (let i = 0; i < 4; i++) {
+      const cx = mod(i * 60 - sx * .25, W + 60) - 30, a = Math.sin((t + i * 40) / 40) * 40;
+      ctx.fillStyle = beam[i]; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx + a - 14, base); ctx.lineTo(cx + a + 14, base); ctx.fill();
+    }
+    for (let x = -mod(sx * .6, 8); x < W; x += 8) { // 응원봉은 펄레드
+      const bob = ((t >> 3) + (Math.floor(x + sx * .6) >> 3)) % 2;
+      ctx.fillStyle = '#0c0814'; ctx.fillRect(x, base - 12 + bob, 6, 12); ctx.fillRect(x + 1, base - 16 + bob, 4, 4);
+      ctx.fillStyle = '#e8334a'; ctx.fillRect(x + 5, base - 22 + bob, 2, 5);
+      ctx.fillStyle = '#ff9aa4'; ctx.fillRect(x + 5, base - 22 + bob, 2, 1);
+    }
+  }
   const g = GROUND + oy, [top, edge, soil, dot] = th.ground;
   if (g < H) {
     ctx.fillStyle = top; ctx.fillRect(0, g, W, 3);
@@ -164,14 +234,15 @@ function burst(x, y, n, colors) {
 }
 const runLegs = () => (t >> 3) % 2 ? 'run1' : 'run2';
 
-const MODES = {
+let MODES = {
   // ===== 1. 달리기: 탭해서 점프로 고난 넘기 =====
   run: {
     name: '달리기', game: true, theme: THEMES.sunset, sub: '고난을 넘어 신부에게!', hint: '탭 = 점프', tip: '탭해서 점프!',
     reset() {
       this.dist = 0; this.gy = 0; this.vy = 0; this.buf = 0; this.air = false; gx = 36; fy = GROUND;
-      this.end = CONFIG.course[CONFIG.course.length - 1].x + 200;
-      this.hearts = CONFIG.course.map(o => ({ x: o.x + o.w / 2 - 3, y: GROUND - o.h - 24, on: true }));
+      if (!this.course) this.course = CONFIG.course;
+      this.end = this.course[this.course.length - 1].x + 200;
+      this.hearts = this.course.map(o => ({ x: o.x + o.w / 2 - 3, y: GROUND - o.h - 24, on: true }));
     },
     press() { this.buf = 8; }, // ponytail: 착지 직전 탭도 점프로 인정 (8프레임 버퍼)
     phys() {
@@ -183,7 +254,7 @@ const MODES = {
     },
     step() {
       this.dist += 1.7; this.phys(); legs = this.air ? 'jump' : runLegs();
-      for (const o of CONFIG.course) { const sx = o.x - this.dist; if (groomHit(sx + 1, GROUND - o.h + 1, o.w - 2, o.h)) hit(); }
+      for (const o of this.course) { const sx = o.x - this.dist; if (groomHit(sx + 1, GROUND - o.h + 1, o.w - 2, o.h)) hit(); }
       for (const h of this.hearts) { const sx = h.x - this.dist; if (h.on && groomHit(sx, h.y, 7, 6)) grab(h, sx + 3, h.y + 3); }
       return this.end - this.dist <= 120;
     },
@@ -191,7 +262,7 @@ const MODES = {
     progress() { return this.dist / (this.end - 120); },
     draw() {
       drawBg(this.theme, this.dist, 0);
-      for (const o of CONFIG.course) {
+      for (const o of this.course) {
         const sx = o.x - this.dist; if (sx > W + 40 || sx + o.w < -40) continue;
         block(sx, GROUND - o.h, o.w, o.h, o.c);
         txt(o.t, sx + o.w / 2, GROUND - o.h - 8, 9, '#fff', 'Galmuri9');
@@ -464,11 +535,145 @@ const MODES = {
   },
 };
 
+// ===== 0. 우리 취미 대모험: 달리기 규칙으로 야구장 → 골프장 → 산 → 콘서트장 =====
+const SL = 480; // 스테이지 하나 길이
+const HOBBY_LOOK = [ // 스테이지별 장애물 [색, 너비, 높이]
+  [['#f4f4f4', 10, 10], ['#e43b44', 14, 16], ['#7ec8e3', 12, 20]],
+  [['#f2dfa8', 22, 6], ['#ffffff', 8, 18], ['#4fa9f0', 20, 8]],
+  [['#8a8a9a', 16, 14], ['#a0724a', 12, 22], ['#2a7a3f', 10, 22]],
+  [['#ff6b9a', 12, 16], ['#b388ff', 18, 12], ['#ffd34d', 12, 20]],
+];
+const STAGE_THEMES = [THEMES.stadium, THEMES.golf, THEMES.mountain, THEMES.concert];
+MODES = { hobby: {
+  ...MODES.run,
+  name: '우리 취미 대모험', theme: THEMES.stadium, title: ['우리 둘의', '취미 대모험'], sub: '야구장·골프장·산 넘어 콘서트장으로!',
+  reset() {
+    this.course = CONFIG.hobby.flatMap(([, obs], i) => obs.slice(0, 3).map((t, j) => {
+      const [c, w, h] = HOBBY_LOOK[i % 4][j]; return { x: i * SL + 150 + j * 120, w, h, c, t };
+    }));
+    this.st = -1; this.theme = THEMES.stadium;
+    MODES.run.reset.call(this);
+  },
+  draw() {
+    const st = Math.min(CONFIG.hobby.length - 1, Math.floor(this.dist / SL));
+    if (st !== this.st) { if (this.st >= 0) beep(523, 1046, .2); this.st = st; this.since = t; this.theme = STAGE_THEMES[st % 4]; }
+    MODES.run.draw.call(this);
+    const age = t - this.since;
+    if (age < 12) { ctx.fillStyle = `rgba(255,255,255,${(12 - age) / 14})`; ctx.fillRect(0, 0, W, H); } // 스테이지 바뀔 때 번쩍
+    if (state === 'play' && age < 110) { txt(`STAGE ${st + 1}`, W / 2, 58, 10, '#ffd34d'); txt(CONFIG.hobby[st][0], W / 2, 76, 16, '#fff'); }
+  },
+}, ...MODES };
+
+// ===== 골프: 뒤로 당겼다 놓아서 샷, 3홀을 끝내면 마지막 그린에서 신부와 만남 =====
+const GOLF_HOLES = [ // len: 홀 길이, cup: 홀컵 위치, haz: [이름, 종류, 시작, 너비]
+  { len: 470, cup: 400, haz: [['벙커', 'sand', 200, 40], ['해저드', 'water', 300, 70], ['벙커', 'sand', 418, 24]] },
+  { len: 580, cup: 520, haz: [['해저드', 'water', 120, 90], ['벙커', 'sand', 330, 40], ['해저드', 'water', 440, 60], ['벙커', 'sand', 535, 20]] },
+  { len: 660, cup: 600, haz: [['벙커', 'sand', 110, 30], ['해저드', 'water', 200, 130], ['벙커', 'sand', 430, 30], ['해저드', 'water', 520, 66], ['벙커', 'sand', 612, 22]] },
+];
+const GOLF = {
+  name: '골프', game: true, theme: { ...THEMES.golf, flags: false }, title: ['신랑의', '웨딩 라운딩'], sub: '3홀을 돌고 신부에게!', hint: '뒤로 당겼다 놓아서 샷', tip: '화면을 뒤로 당겼다 놓으세요',
+  reset() {
+    this.n = 0; this.strokes = 0; this.hio = 0; this.hearts = GOLF_HOLES.map(() => ({})); this.hole(0);
+  },
+  hole(n) {
+    this.n = n; this.H = GOLF_HOLES[n]; this.ball = { x: 24, y: GROUND - 1, vx: 0, vy: 0 }; this.last = { x: 24 };
+    this.wind = Math.round((Math.random() * 2 - 1) * 5) * .006; // 바람: 홀마다 랜덤 (-0.03~0.03)
+    this.phase = 'aim'; this.shots = 0; this.ok = false; this.cam = 0; this.gw = 12; this.since = t; this.aim = null; this.wait = 0;
+  },
+  hazAt(x) { return this.H.haz.find(([, , s, w]) => x >= s && x <= s + w); },
+  press() { if (this.phase === 'aim') this.aim = { x0: null }; },
+  drag(x, y) {
+    const a = this.aim; if (!a) return;
+    if (a.x0 === null) Object.assign(a, { x0: x, y0: y, dx: 0, dy: 0 }); else { a.dx = x - a.x0; a.dy = y - a.y0; }
+  },
+  vel(a = this.aim) { // 당긴 반대 방향으로 날아감 (세기 최대 7)
+    let vx = -a.dx * .09, vy = -a.dy * .09; const m = Math.hypot(vx, vy);
+    if (m > 7) { vx *= 7 / m; vy *= 7 / m; } return [vx, Math.min(vy, 0)];
+  },
+  release() {
+    const a = this.aim; this.aim = null;
+    if (!a || a.x0 === null || Math.hypot(a.dx, a.dy) < 6 || this.phase !== 'aim') return;
+    [this.ball.vx, this.ball.vy] = this.vel(a); this.last = { x: this.ball.x };
+    this.phase = 'fly'; this.strokes++; this.shots++; beep(600, 300, .12);
+  },
+  penalty() { hit(); this.wait = 40; this.phase = 'reset'; },
+  step() {
+    const b = this.ball, H = this.H;
+    if (this.phase === 'fly') {
+      const px = b.x; b.vy += .12; if (b.y < GROUND - 2) b.vx += this.wind; b.x += b.vx; b.y += b.vy;
+      if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * .5; }
+      if (b.x > H.len) { burst(b.x - this.cam, GROUND - 4, 8, ['#fff', '#e43b44']); this.penalty(); } // OB
+      else if (b.y >= GROUND - 1) {
+        b.y = GROUND - 1;
+        const hz = this.hazAt(b.x);
+        if (hz && hz[1] === 'water') { burst(b.x - this.cam, GROUND, 12, ['#4fa9f0', '#fff']); this.penalty(); }
+        else if (hz) { b.vx = b.vy = 0; this.phase = 'walk'; beep(150, 100, .1); } // 벙커에 박힘
+        // ponytail: 홀컵 판정은 넉넉하게 (근처 착지 또는 굴러서 지나감)
+        else if (Math.abs(b.x - H.cup) < 3 || (Math.min(px, b.x) <= H.cup && Math.max(px, b.x) >= H.cup && Math.abs(b.vx) < 2.5)) this.sink();
+        else if (Math.abs(b.vy) > .8) { b.vy *= -.3; b.vx *= .45; }
+        else { b.vy = 0; b.vx *= .9; if (Math.abs(b.vx) < .05) { b.vx = 0; this.phase = 'walk'; } }
+      }
+    } else if (this.phase === 'reset' && --this.wait <= 0) { b.x = this.last.x; b.y = GROUND - 1; b.vx = b.vy = 0; this.phase = 'walk'; }
+    else if (this.phase === 'walk') { // 신랑이 공 옆으로 걸어감
+      const tx = b.x - 12; legs = Math.abs(tx - this.gw) > 1 ? runLegs() : 'idle';
+      this.gw += clamp(tx - this.gw, -1.5, 1.5);
+      if (Math.abs(tx - this.gw) <= 1) { this.phase = 'aim'; if (this.shots >= 8) { this.ok = true; this.sink(); } } // 8타 넘으면 컨시드
+    } else if (this.phase === 'sunk' && --this.wait <= 0) {
+      if (this.n === GOLF_HOLES.length - 1) return true;
+      this.hole(this.n + 1);
+    }
+    if (this.phase !== 'walk') legs = 'idle';
+    this.cam = clamp((this.phase === 'fly' ? b.x : Math.min(b.x, this.gw + 12)) - 60, 0, H.len - W);
+    this.view();
+    return false;
+  },
+  sink() {
+    const b = this.ball; b.vx = b.vy = 0; b.x = this.H.cup; if (!this.ok) this.gw = Math.min(this.gw, b.x - 12); this.phase = 'sunk'; this.wait = 70; got++;
+    if (this.shots === 1) this.hio++;
+    beep(784, 1568, .3); burst(b.x - this.cam, GROUND - 10, 20, ['#ffd34d', '#fff', '#ff6b9a']);
+  },
+  view() {
+    gx = this.gw - this.cam; fy = GROUND;
+    bride = this.phase === 'sunk' && this.n === GOLF_HOLES.length - 1 || state === 'end' ? { x: this.H.cup + 10 - this.cam, y: GROUND } : null;
+  },
+  endStep() { bride = { x: this.H.cup + 10 - this.cam, y: GROUND }; }, // 신랑 이동은 공용 엔딩이 맡음
+  progress() { return (this.n + (this.phase === 'sunk' ? 1 : Math.min(.9, this.ball.x / this.H.cup))) / GOLF_HOLES.length; },
+  summary() { return `총 ${this.strokes}타 · 홀인원 ${this.hio}번`; },
+  draw() {
+    const H = this.H, cam = this.cam, b = this.ball;
+    drawBg(this.theme, cam, 0);
+    ctx.fillStyle = '#a7ea7d'; ctx.fillRect(H.cup - 30 - cam, GROUND, 60, 3); // 그린
+    for (const [name, kind, s, w] of H.haz) {
+      const x = s - cam; if (x > W || x + w < 0) continue;
+      ctx.fillStyle = kind === 'water' ? '#3f8fe0' : '#f2dfa8'; ctx.fillRect(x, GROUND, w, 6);
+      ctx.fillStyle = kind === 'water' ? '#8cc8ff' : '#e2c98a';
+      for (let i = (t >> 3) % 6; i < w; i += 6) ctx.fillRect(x + i, GROUND + 2, 3, 1);
+      txt(name, x + w / 2, GROUND + 14, 9, '#fff', 'Galmuri9');
+    }
+    const fx = H.cup - cam; // 홀컵 + 깃발
+    ctx.fillStyle = '#1c1c2b'; ctx.fillRect(fx - 3, GROUND, 6, 3);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(fx, GROUND - 30, 1, 30);
+    ctx.fillStyle = '#e43b44'; ctx.fillRect(fx + 1, GROUND - 30, 9 - ((t >> 4) % 2), 6);
+    ctx.fillStyle = '#fff'; ctx.fillRect(H.len - cam - 1, GROUND - 14, 2, 14); // OB 말뚝
+    if (this.phase !== 'sunk') { ctx.fillStyle = '#1c1c2b'; ctx.fillRect(Math.round(b.x - cam) - 2, Math.round(b.y) - 2, 4, 4); ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(b.x - cam) - 1, Math.round(b.y) - 1, 2, 2); }
+    if (this.aim && this.aim.x0 !== null && this.phase === 'aim') { // 예상 궤적
+      let [vx, vy] = this.vel(), x = b.x, y = b.y;
+      for (let i = 0; i < 16 && y <= GROUND; i++) { // 앞부분만 보여줌 x += vx; vy += .12; y += vy;
+        if (i % 4 === 3) { const X = Math.round(x - cam), Y = Math.round(y); ctx.fillStyle = '#1c1c2b'; ctx.fillRect(X - 1, Y - 1, 3, 3); ctx.fillStyle = '#ffd34d'; ctx.fillRect(X, Y, 1, 1); } }
+    }
+    if (state === 'play' && t - this.since < 100) { txt(`HOLE ${this.n + 1} · PAR 3`, W / 2, 58, 12, '#ffd34d'); txt(`${H.cup - 24}야드 · 바람 ${Math.round(Math.abs(this.wind) / .006)}`, W / 2, 76, 10, '#fff'); }
+    if (state === 'play') { txt(`${this.shots}타`, W - 20, 30, 9, '#fff', 'Galmuri9');
+      const wv = Math.round(Math.abs(this.wind) / .006); txt(wv ? `바람 ${this.wind < 0 ? '◀' : '▶'} ${wv}` : '바람 없음', W / 2, 30, 9, '#e3f6ff', 'Galmuri9'); }
+    if (this.phase === 'sunk') txt(this.ok ? 'OK! 컨시드' : this.shots === 1 ? 'HOLE IN ONE!' : this.shots <= 3 ? 'NICE SHOT!' : 'IN!', W / 2, 110, 16, '#ffd34d');
+  },
+};
+MODES = { hobby: MODES.hobby, golf: GOLF, ...MODES };
+
 // 버전 고르기: CONFIG.game이 'pick'이면 왼쪽 위에 고르는 메뉴가 보임
 function chosenMode() {
   if (MODES[CONFIG.game]) return CONFIG.game;
   const h = location.hash.slice(1);
-  return MODES[modeName] ? modeName : MODES[h] ? h : 'run';
+  return MODES[modeName] ? modeName : MODES[h] ? h : 'hobby';
 }
 const pick = $('pick');
 if (!MODES[CONFIG.game]) pick.innerHTML = Object.entries(MODES).map(([k, m]) => `<option value="${k}">${m.name}</option>`).join('');
@@ -589,7 +794,7 @@ function draw() {
   if (meetT >= 0 && mode.endText !== null) {
     txt(mode.endText || '드디어 만났다!', W / 2, 52, 16, '#ffd34d');
     if (mode.game) {
-      txt(`하트 ${got}개 · 꽈당 ${hits}번`, W / 2, 74, 10, '#fff');
+      txt(mode.summary ? mode.summary() : `하트 ${got}개 · 꽈당 ${hits}번`, W / 2, 74, 10, '#fff');
       if (got === mode.hearts.length && hits === 0) txt('★ 퍼펙트 신랑 ★', W / 2, 90, 10, '#ff6b9a');
     }
   }

@@ -1,0 +1,47 @@
+:root { --ink:#1b1915; --sub:#6d665a; --line:#bdb39f; --accent:#b3261e; --panel:#e6dec9; --r:0px; --btn:#1b1915; --btn-ink:#f4eedf; --field:#fbf8ef; color-scheme: light; }
+body { background: #d8d0bc; color: var(--ink); font-family: 'Nanum Myeongjo', serif; overflow-x: hidden; }
+#app { max-width: 480px; margin: 0 auto; background: #f4eedf; box-shadow: 0 0 40px rgba(0,0,0,.15);
+  background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size: 3px 3px; }
+
+/* 1면 */
+.front { padding: 18px 18px 26px; animation: spin 1.3s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes spin { from { transform: rotate(-1080deg) scale(.05); opacity: 0; } 30% { opacity: 1; } }
+.mast { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 4px double var(--ink); padding-bottom: 8px; }
+.mast h1 { font: 400 54px/1 'Song Myung', serif; margin: 0; letter-spacing: 2px; }
+.ear { font: 700 13px/1.2 'Noto Sans KR', sans-serif; border: 2px solid currentColor; padding: 5px 6px; min-width: 52px; text-align: center; }
+.ear.red { color: #fff; background: var(--accent); border-color: var(--accent); font: 400 22px/1 'Song Myung', serif; padding: 6px; animation: stamp .4s 1.4s both; }
+@keyframes stamp { from { transform: scale(3) rotate(-12deg); opacity: 0; } }
+.dateline { display: flex; justify-content: space-between; font: 11px 'Noto Sans KR', sans-serif; color: var(--sub); border-bottom: 1px solid var(--ink); padding: 6px 0; margin: 0; }
+.kicker { font: 700 13px 'Noto Sans KR', sans-serif; color: var(--accent); margin: 18px 0 4px; }
+.headline { font: 800 40px/1.2 'Nanum Myeongjo', serif; margin: 0; letter-spacing: -1.5px; word-break: keep-all; }
+.deck { font-size: 15px; font-weight: 700; line-height: 1.6; margin: 12px 0 16px; padding-left: 10px; border-left: 3px solid var(--ink); }
+.photo { margin: 0 0 16px; }
+.photo img, .photo.empty span { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) sepia(.15); }
+.photo.empty span { display: grid; place-items: center; background: repeating-linear-gradient(45deg, #d7cfba 0 6px, #ded6c2 6px 12px); color: var(--sub); font-size: 12px; letter-spacing: 3px; }
+figcaption { font: 11px/1.5 'Noto Sans KR', sans-serif; color: var(--sub); margin-top: 6px; }
+.cols { column-count: 2; column-gap: 18px; column-rule: 1px solid var(--line); font-size: 13.5px; line-height: 1.85; text-align: justify; }
+.cols p { margin: 0 0 10px; }
+.lead b { font-family: 'Noto Sans KR', sans-serif; }
+.cols .msg { white-space: pre-line; }
+.by { text-align: right; color: var(--sub); font-size: 12px; }
+.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.box { border: 1px solid var(--ink); padding: 10px; font-size: 12px; line-height: 1.6; text-align: center; }
+.box h3 { font: 700 12px 'Noto Sans KR', sans-serif; margin: 0 0 6px; border-bottom: 1px solid var(--ink); padding-bottom: 5px; }
+.box p { margin: 0; }
+.box .big { font-size: 26px; line-height: 1.2; }
+
+/* 2면부터 */
+section { padding: 26px 18px; border-top: 4px double var(--ink); text-align: center; }
+.pg { display: flex; gap: 10px; align-items: center; font: 12px 'Noto Sans KR', sans-serif; color: var(--sub); margin: 0 0 14px; }
+.pg b { background: var(--ink); color: #f4eedf; padding: 2px 7px; font-weight: 700; }
+.pg::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+section h2 { font: 800 26px/1.3 'Nanum Myeongjo', serif; margin: 0 0 16px; letter-spacing: -1px; word-break: keep-all; }
+.when { font-size: 15px; font-weight: 700; margin: 0; }
+.ad { border: 2px solid var(--ink); padding: 16px 14px; position: relative; }
+.adtag { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #f4eedf; padding: 0 8px; margin: 0; font: 700 11px 'Noto Sans KR', sans-serif; letter-spacing: 4px; }
+.ph { filter: grayscale(1) sepia(.15); }
+.cal { font-family: 'Noto Sans KR', sans-serif; }
+.form, .acc, .tr, .gb, .seg span, .btn { font-family: 'Noto Sans KR', sans-serif; }
+.gb li { background: #fbf8ef; }
+footer { border-top: 4px double var(--ink); text-align: center; padding: 26px 18px 40px; font-size: 12px; color: var(--sub); }
+footer p { margin: 0 0 16px; }
